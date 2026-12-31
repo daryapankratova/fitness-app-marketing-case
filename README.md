@@ -12,7 +12,7 @@
 - `code/` — Python-код генерации данных.
 
 ## Ссылки
-- **Дашборд DataLens:** [вставить публичную ссылку]
+- **Дашборд DataLens:** https://datalens.yandex/2n1pypjqszgsk?_share_link=public 
 - **Документ со стратегией:** [вставить ссылку на Google Docs/PDF]
 - **A/B-отчёт:** [вставить ссылку]
 
