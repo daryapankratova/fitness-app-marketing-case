@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe: маркетинговый дашборд фитнес-приложения</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F7FB;font-family:Tahoma,Arial,sans-serif;color:#23243B;padding:24px}
+.app{max-width:1340px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#6B6E8A;font-size:12px}
+.notice{background:#fff;border:1px solid #E3E2F2;border-radius:12px;padding:8px 12px;font-size:11px;color:#6C5CE7;max-width:300px;line-height:1.4}
+.tabs{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
+.tabs button{padding:9px 20px;border-radius:10px;border:1px solid #E3E2F2;background:#fff;color:#4A4C6A;font-family:inherit;font-size:13px;cursor:pointer}
+.tabs button.active{background:linear-gradient(90deg,#6C5CE7,#2E86DE);color:#fff;border-color:transparent}
+.filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.fpill{background:#fff;border:1px solid #E3E2F2;border-radius:10px;padding:7px 12px;font-size:12px;color:#4A4C6A;min-width:190px}
+.fpill .lbl{font-size:10px;color:#8A8DA8;display:block;margin-bottom:2px}
+.fpill .val{color:#23243B}
+.fpill .arr{color:#8A8DA8;float:right}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:#fff;border-radius:12px;border:1px solid #ECEBF4;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi-row.three{grid-template-columns:repeat(3,1fr)}
+.kpi-row.five{grid-template-columns:repeat(5,1fr)}
+.kpi .v{font-size:24px;font-weight:700;background:linear-gradient(90deg,#6C5CE7,#2E86DE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .t{font-size:11px;color:#6B6E8A;margin-bottom:4px}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:#8A8DA8;font-weight:400;font-size:11px;border-bottom:1px solid #ECEBF4;padding:6px 6px}
+th.num,td.num{text-align:right}
+td{padding:7px 6px;border-bottom:1px solid #F3F2FA}
+td.ok{background:#E8F8EF;color:#1E7E4B;border-radius:6px;text-align:center}
+td.bad{background:#FDECEC;color:#C0392B;border-radius:6px;text-align:center}
+.funnel-row{display:flex;align-items:center;gap:10px;margin:9px 0}
+.fbar{height:30px;border-radius:8px;background:linear-gradient(90deg,#6C5CE7,#2E86DE)}
+.fmeta{font-size:12px;white-space:nowrap}
+.fconv{font-size:11px;color:#6C5CE7;margin-left:8px}
+.src{font-size:10px;color:#A0A3BC;margin-top:12px;border-top:1px dashed #ECEBF4;padding-top:8px}
+.insight{font-size:12px;color:#4A4C6A;line-height:1.55}
+.heatmap{display:grid;grid-template-columns:130px repeat(5,1fr);gap:6px;font-size:12px}
+.hh{font-size:10px;color:#8A8DA8;text-align:center;padding:4px 0}
+.hr{font-size:11px;color:#4A4C6A;display:flex;align-items:center}
+.hcell{border-radius:8px;padding:12px 6px;text-align:center;font-weight:700}
+.legend{display:flex;gap:14px;font-size:11px;color:#6B6E8A;margin-top:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bar-wrap{margin:10px 0}
+.bar{height:18px;border-radius:6px}
+.blabel{font-size:11px;color:#4A4C6A;display:flex;justify-content:space-between;margin-bottom:3px}
+.romi{position:relative}
+.thresh{position:absolute;top:0;bottom:26px;border-left:1px dashed #23243B}
+.thresh span{position:absolute;top:-4px;left:4px;font-size:9px;color:#4A4C6A;white-space:nowrap}
+.spark{margin-top:6px}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div>
+    <h1>Фитнес-приложение «после января» — маркетинговый дашборд</h1>
+    <div class="sub">Wireframe-макет · синтетические данные · горизонтальная компоновка</div>
+  </div>
+  <div class="notice">Данные синтетические; после запуска — реальные события<br><span style="font-weight:400;color:#8A8DA8">Период синтетический: 01.01.2026–31.03.2026</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="sw(1,this)">Вкладка 1 · Воронка и конверсии</button>
+  <button onclick="sw(2,this)">Вкладка 2 · Удержание по когортам</button>
+  <button onclick="sw(3,this)">Вкладка 3 · Экономика и каналы</button>
+  <button onclick="sw(4,this)">Вкладка 4 · Здоровье продукта и фич</button>
+</nav>
+
+<div class="filters">
+  <div class="fpill"><span class="lbl">Период</span><span class="val">01.01.2026 – 31.03.2026</span><span class="arr">▾</span></div>
+  <div class="fpill"><span class="lbl">Канал</span><span class="val">Все каналы</span><span class="arr">▾</span></div>
+  <div class="fpill"><span class="lbl">Сегмент</span><span class="val">Все сегменты</span><span class="arr">▾</span></div>
+  <div class="fpill"><span class="lbl">Устройство</span><span class="val">iOS / Android</span><span class="arr">▾</span></div>
+</div>
+
+<!-- ТАБ 1 -->
+<section id="tab1" class="panel active">
+  <div class="kpi-row five">
+    <div class="card kpi"><div class="t">Install → Registration</div><div class="v">40%</div><div class="src">события продукта · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">Registration → Onboarding</div><div class="v">60%</div><div class="src">события продукта · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">Onboarding → First Workout</div><div class="v">50%</div><div class="src">события продукта · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">Trial → Paid</div><div class="v">37,7%</div><div class="src">события подписок · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">First Workout → Trial</div><div class="v">70%</div><div class="src">события продукта · обновление — ежедневно</div></div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h3>Воронка, январь–март 2026</h3>
+      <div class="funnel-row"><div class="fbar" style="width:100%"></div><span class="fmeta"><b>Install</b> · 100 000</span></div>
+      <div class="funnel-row"><div class="fbar" style="width:86%"></div><span class="fmeta"><b>Registration</b> · 40 000</span><span class="fconv">40%</span></div>
+      <div class="funnel-row"><div class="fbar" style="width:72%"></div><span class="fmeta"><b>Onboarding</b> · 24 000</span><span class="fconv">60%</span></div>
+      <div class="funnel-row"><div class="fbar" style="width:58%"></div><span class="fmeta"><b>First Workout</b> · 12 000</span><span class="fconv">50%</span></div>
+      <div class="funnel-row"><div class="fbar" style="width:44%"></div><span class="fmeta"><b>Trial</b> · 8 400</span><span class="fconv">70%</span></div>
+      <div class="funnel-row"><div class="fbar" style="width:30%"></div><span class="fmeta"><b>Paid</b> · 3 167</span><span class="fconv">37,7%</span></div>
+      <div class="src">Источник: события продукта — install, registration, onboarding, first_workout, trial_start, paid · обновление — ежедневно</div>
+    </div>
+
+    <div class="card">
+      <h3>Конверсия по каналам</h3>
+      <table>
+        <tr><th>Канал</th><th class="num">install→paid</th><th class="num">trial→paid</th><th class="num">D30 (доля выручки 30-го дня)</th></tr>
+        <tr><td>Яндекс Директ</td><td class="num">2,4%</td><td class="num">31%</td><td class="num">0,30</td></tr>
+        <tr><td>VK Ads</td><td class="num">3,1%</td><td class="num">35%</td><td class="num">0,38</td></tr>
+        <tr><td>Инфлюенсеры</td><td class="num">4,5%</td><td class="num">41%</td><td class="num">0,42</td></tr>
+        <tr><td>ASO</td><td class="num">6,2%</td><td class="num">39%</td><td class="num">0,40</td></tr>
+        <tr><td>Рефералка</td><td class="num">7,8%</td><td class="num">46%</td><td class="num">0,45</td></tr>
+        <tr><td>CRM</td><td class="num">9,1%</td><td class="num">44%</td><td class="num">0,47</td></tr>
+      </table>
+      <div class="src">Источник: рекламные кабинеты + события подписок · обновление — ежедневно<br>D30 в таблице — доля выручки 30-го дня, не retention; retention D30 — на вкладке 2</div>
+    </div>
+  </div>
+
+  <div class="card insight">
+    <b>Вывод:</b> основной разрыв — между First Workout и Trial (50%) и между Trial и Paid (37,7%). Рефералка и CRM дают лучшую конверсию install→paid, Яндекс Директ — худшую. Кандидаты на эксперименты: онбординг до первой тренировки и прайсинг триала.
+  </div>
+  <div class="card insight">
+    <b>Эксперименты:</b> тест / контроль · MDE +5 п.п. · SRM p &gt; 0,05 · 95% ДИ [1,2; 8,8] · статус: <b>идёт</b>
+  </div>
+</section>
+
+<!-- ТАБ 2 -->
+<section id="tab2" class="panel">
+  <div class="row2">
+    <div class="card">
+      <h3>Retention по когортам, % активных на день N</h3>
+      <div class="heatmap">
+        <div></div><div class="hh">D1</div><div class="hh">D3</div><div class="hh">D7</div><div class="hh">D14</div><div class="hh">D30</div>
+        <div class="hr">Январь</div>
+        <div class="hcell" style="background:#A396F0;color:#fff">45</div>
+        <div class="hcell" style="background:#9E8FF0;color:#fff">32</div>
+        <div class="hcell" style="background:#C4BDF6;color:#23243B">26</div>
+        <div class="hcell" style="background:#DDD9F7;color:#23243B">20</div>
+        <div class="hcell" style="background:#F0EFFA;color:#23243B">14</div>
+        <div class="hr">Февраль</div>
+        <div class="hcell" style="background:#8B7AF0;color:#fff">48</div>
+        <div class="hcell" style="background:#7D6CE8;color:#fff">35</div>
+        <div class="hcell" style="background:#A396F0;color:#fff">29</div>
+        <div class="hcell" style="background:#C4BDF6;color:#23243B">23</div>
+        <div class="hcell" style="background:#DDD9F7;color:#23243B">16</div>
+        <div class="hr">Март</div>
+        <div class="hcell" style="background:#B4A8F4;color:#23243B">42</div>
+        <div class="hcell" style="background:#A396F0;color:#fff">30</div>
+        <div class="hcell" style="background:#C4BDF6;color:#23243B">24</div>
+        <div class="hcell" style="background:#DDD9F7;color:#23243B">18</div>
+        <div class="hcell" style="background:#F0EFFA;color:#23243B">12</div>
+      </div>
+      <div class="legend"><span><span class="dot" style="background:#F0EFFA"></span>низкий</span><span><span class="dot" style="background:#A396F0"></span>средний</span><span><span class="dot" style="background:#4C3FD4"></span>высокий</span></div>
+      <div style="font-size:11px;color:#6B6E8A;margin-top:8px">Когорты по неделе регистрации; тест/контроль — по флагу эксперимента</div>
+      <div class="src">Источник: события продукта — сессии по когортам недель входа (январь–март) · обновление — ежедневно<br>Baseline D30 15% — допущение для продукта с онбордингом; отраслевой бенчмарк 3–6%</div>
+    </div>
+
+    <div class="card">
+      <h3>Мини-графики</h3>
+      <div style="font-size:11px;color:#4A4C6A;margin-bottom:4px">Тест vs контроль (retention D1–D30)</div>
+      <svg class="mini" viewBox="0 0 260 110" width="100%">
+        <line x1="30" y1="10" x2="30" y2="90" stroke="#ECEBF4"/><line x1="30" y1="90" x2="250" y2="90" stroke="#ECEBF4"/>
+        <text x="24" y="14" font-size="8" fill="#8A8DA8" text-anchor="end">50</text>
+        <text x="24" y="54" font-size="8" fill="#8A8DA8" text-anchor="end">25</text>
+        <text x="24" y="92" font-size="8" fill="#8A8DA8" text-anchor="end">0</text>
+        <polyline points="34,50 60,58 90,66 120,72 200,80" fill="none" stroke="#6C5CE7" stroke-width="2"/>
+        <polyline points="34,44 60,52 90,60 120,66 200,74" fill="none" stroke="#2E86DE" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="205" y="82" font-size="8" fill="#4A4C6A">D30</text>
+        <text x="58" y="26" font-size="9" fill="#6C5CE7">Δ D30 = +5 п.п., 95% ДИ [1,2; 8,8]</text>
+      </svg>
+      <div class="legend"><span><span class="dot" style="background:#6C5CE7"></span>тест</span><span><span class="dot" style="background:#2E86DE"></span>контроль</span></div>
+      <div style="font-size:11px;color:#4A4C6A;margin:12px 0 4px">Когорты январь / февраль / март (retention D1–D30)</div>
+      <svg class="mini" viewBox="0 0 260 110" width="100%">
+        <line x1="30" y1="10" x2="30" y2="90" stroke="#ECEBF4"/><line x1="30" y1="90" x2="250" y2="90" stroke="#ECEBF4"/>
+        <polyline points="34,48 90,66 150,74 200,80" fill="none" stroke="#6C5CE7" stroke-width="2"/>
+        <polyline points="34,42 90,60 150,70 200,76" fill="none" stroke="#2E86DE" stroke-width="2"/>
+        <polyline points="34,54 90,70 150,78 200,84" fill="none" stroke="#8A8DA8" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="205" y="88" font-size="8" fill="#4A4C6A">D30</text>
+      </svg>
+      <div class="legend"><span><span class="dot" style="background:#6C5CE7"></span>январь</span><span><span class="dot" style="background:#2E86DE"></span>февраль</span><span><span class="dot" style="background:#8A8DA8"></span>март</span></div>
+      <div class="src">Источник: события продукта — сессии, эксперимент win-back onboarding (тест/контроль) · обновление — ежедневно</div>
+    </div>
+  </div>
+
+  <div class="card insight">
+    <b>Вывод:</b> февральская когорта удерживается лучше январской (+2 п.п. на D30), март — проседает (-4 п.п. на D30). Тест выигрывает у контроля на всех срезах D1–D30. Приоритет — понять причину просадки марта до масштабирования трафика.
+  </div>
+</section>
+
+<!-- ТАБ 3 -->
+<section id="tab3" class="panel">
+  <div class="kpi-row three">
+    <div class="card kpi"><div class="t">CAC</div><div class="v">1 200 ₽</div><div class="src">рекламные кабинеты + события подписок · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">LTV</div><div class="v">4 158 ₽</div><div class="src">события подписок · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">LTV / CAC</div><div class="v">3,4</div><div class="src">расчёт: LTV / CAC · среднее по каналам; разброс 1,3–9,0</div></div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h3>Экономика по каналам</h3>
+      <table>
+        <tr><th>Канал</th><th class="num">Расход</th><th class="num">CAC</th><th class="num">CPS</th><th class="num">LTV</th><th class="num">LTV/CAC</th><th class="num">ROMI</th><th class="num">D30 (retention)</th></tr>
+        <tr><td>Яндекс Директ</td><td class="num mono">1 800 000 ₽</td><td class="num mono">1 350 ₽</td><td class="num mono">480 ₽</td><td class="num mono">1 700 ₽</td><td class="bad mono">1,3</td><td class="num mono">26%</td><td class="num mono">30%</td></tr>
+        <tr><td>VK Ads</td><td class="num mono">1 200 000 ₽</td><td class="num mono">1 280 ₽</td><td class="num mono">470 ₽</td><td class="num mono">4 100 ₽</td><td class="ok mono">3,2</td><td class="num mono">220%</td><td class="num mono">38%</td></tr>
+        <tr><td>Инфлюенсеры</td><td class="num mono">900 000 ₽</td><td class="num mono">1 050 ₽</td><td class="num mono">440 ₽</td><td class="num mono">4 500 ₽</td><td class="ok mono">4,3</td><td class="num mono">328%</td><td class="num mono">42%</td></tr>
+        <tr><td>ASO</td><td class="num mono">320 000 ₽</td><td class="num mono">540 ₽</td><td class="num mono">430 ₽</td><td class="num mono">3 900 ₽</td><td class="ok mono">7,2</td><td class="num mono">620%</td><td class="num mono">40%</td></tr>
+        <tr><td>Рефералка</td><td class="num mono">240 000 ₽</td><td class="num mono">620 ₽</td><td class="num mono">450 ₽</td><td class="num mono">4 800 ₽</td><td class="ok mono">7,7</td><td class="num mono">674%</td><td class="num mono">45%</td></tr>
+        <tr><td>CRM</td><td class="num mono">180 000 ₽</td><td class="num mono">480 ₽</td><td class="num mono">390 ₽</td><td class="num mono">4 300 ₽</td><td class="ok mono">9,0</td><td class="num mono">800%</td><td class="num mono">47%</td></tr>
+      </table>
+      <div class="src">Источник: рекламные кабинеты + события подписок · обновление — ежедневно; зелёный — LTV/CAC ≥ 3, красный — &lt; 1,5; LTV — расчёт по подпискам<br>ROMI — по выручке первого месяца; LTV/CAC — по LTV за 6–12 мес; D30 (retention) — удержание пользователей канала на 30-й день</div>
+    </div>
+
+    <div class="card romi">
+      <h3>ROMI по каналам</h3>
+      <div style="position:relative">
+        <div class="thresh" style="left:calc(100% * 100/800 + 78px)"><span>порог 100%</span></div>
+        <div class="bar-wrap"><div class="blabel"><span>CRM</span><span>800%</span></div><div class="bar" style="width:100%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+        <div class="bar-wrap"><div class="blabel"><span>Рефералка</span><span>674%</span></div><div class="bar" style="width:84%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+        <div class="bar-wrap"><div class="blabel"><span>ASO</span><span>620%</span></div><div class="bar" style="width:77%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+        <div class="bar-wrap"><div class="blabel"><span>Инфлюенсеры</span><span>328%</span></div><div class="bar" style="width:41%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+        <div class="bar-wrap"><div class="blabel"><span>VK Ads</span><span>220%</span></div><div class="bar" style="width:27%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+        <div class="bar-wrap"><div class="blabel"><span>Яндекс Директ</span><span>26%</span></div><div class="bar" style="width:4%;background:#C0392B"></div></div>
+      </div>
+      <div class="src">Источник: рекламные кабинеты + события подписок · обновление — ежедневно</div>
+    </div>
+  </div>
+
+  <div class="card insight">
+    <b>Вывод:</b> CRM, рефералка и ASO дают ROMI кратно выше порога и держат долю D30-выручки. Яндекс Директ окупается лишь на 26% — кандидат на пересмотр ставок и креативов либо на перераспределение бюджета в инфлюенсеров и VK Ads.
+  </div>
+</section>
+
+<!-- ТАБ 4 -->
+<section id="tab4" class="panel">
+  <div class="kpi-row">
+    <div class="card kpi"><div class="t">DAU/MAU</div><div class="v">0,28</div><div class="src">события продукта: сессии · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">Тренировок на пользователя в неделю</div><div class="v">2,4</div><div class="src">события продукта: тренировки · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">Средняя длина streak</div><div class="v">6,2 дня</div><div class="src">события продукта: streak · обновление — ежедневно</div></div>
+    <div class="card kpi"><div class="t">Доля возвратов после паузы</div><div class="v">18%</div><div class="src">цель ≥ 15% · события продукта</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Паузы vs отмены</h3>
+      <div class="bar-wrap"><div class="blabel"><span>Скука</span><span>пауза 32% / отмена 18%</span></div><div class="bar" style="width:100%;background:linear-gradient(90deg,#6C5CE7 64%,#B9B9C9 64%)"></div></div>
+      <div class="bar-wrap"><div class="blabel"><span>Нет времени</span><span>пауза 28% / отмена 22%</span></div><div class="bar" style="width:100%;background:linear-gradient(90deg,#6C5CE7 56%,#B9B9C9 56%)"></div></div>
+      <div class="bar-wrap"><div class="blabel"><span>Цена</span><span>пауза 9% / отмена 27%</span></div><div class="bar" style="width:100%;background:linear-gradient(90deg,#6C5CE7 25%,#B9B9C9 25%)"></div></div>
+      <div class="bar-wrap"><div class="blabel"><span>Технические причины</span><span>пауза 6% / отмена 4%</span></div><div class="bar" style="width:100%;background:linear-gradient(90deg,#6C5CE7 60%,#B9B9C9 60%)"></div></div>
+      <div class="bar-wrap"><div class="blabel"><span>Другое</span><span>пауза 25% / отмена 29%</span></div><div class="bar" style="width:100%;background:linear-gradient(90deg,#6C5CE7 46%,#B9B9C9 46%)"></div></div>
+      <div class="legend"><span><span class="dot" style="background:#6C5CE7"></span>пауза</span><span><span class="dot" style="background:#B9B9C9"></span>отмена</span></div>
+      <div class="src">Источник: события продукта — subscription_pause, subscription_cancel · обновление — ежедневно</div>
+    </div>
+
+    <div class="card">
+      <h3>Эффект win-back</h3>
+      <div class="bar-wrap"><div class="blabel"><span>Отправлено</span><span>12 400</span></div><div class="bar" style="width:100%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+      <div class="bar-wrap"><div class="blabel"><span>Открыто</span><span>5 600 (45%)</span></div><div class="bar" style="width:45%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+      <div class="bar-wrap"><div class="blabel"><span>Конвертировано</span><span>1 050 (8,5%)</span></div><div class="bar" style="width:9%;background:linear-gradient(90deg,#6C5CE7,#2E86DE)"></div></div>
+      <div class="src">Источник: CRM — кампании win-back; события: winback_sent, winback_converted · обновление — ежедневно</div>
+    </div>
+
+    <div class="card">
+      <h3>Эффект рефералки</h3>
+      <svg class="mini" viewBox="0 0 320 110" width="100%">
+        <line x1="34" y1="10" x2="34" y2="90" stroke="#ECEBF4"/><line x1="34" y1="90" x2="310" y2="90" stroke="#ECEBF4"/>
+        <polyline points="40,80 105,68 170,52 235,36 300,20" fill="none" stroke="#2E86DE" stroke-width="2"/>
+        <circle cx="40" cy="80" r="3" fill="#2E86DE"/><circle cx="105" cy="68" r="3" fill="#2E86DE"/><circle cx="170" cy="52" r="3" fill="#2E86DE"/><circle cx="235" cy="36" r="3" fill="#2E86DE"/><circle cx="300" cy="20" r="3" fill="#2E86DE"/>
+        <text x="40" y="102" font-size="8" fill="#8A8DA8">нед.1</text>
+        <text x="150" y="102" font-size="8" fill="#8A8DA8">нед.5</text>
+        <text x="290" y="102" font-size="8" fill="#8A8DA8">нед.9</text>
+        <text x="8" y="16" font-size="8" fill="#8A8DA8">6k</text>
+        <text x="8" y="92" font-size="8" fill="#8A8DA8">1k</text>
+      </svg>
+      <div style="font-size:11px;color:#6B6E8A">Приглашённые пользователи по неделям: рост с 1,2 тыс. до 6,2 тыс.</div>
+      <div class="src">Источник: CRM + события приглашений; событие: referral_link_shared · обновление — ежедневно</div>
+    </div>
+
+    <div class="card">
+      <h3>Доля возвратов после паузы</h3>
+      <div class="kpi"><div class="t" style="font-size:12px">Возврат после паузы</div><div class="v" style="font-size:34px">18%</div></div>
+      <svg class="spark" viewBox="0 0 320 60" width="100%">
+        <polyline points="10,45 60,40 110,42 160,34 210,30 260,22 310,18" fill="none" stroke="#6C5CE7" stroke-width="2"/>
+        <text x="290" y="12" font-size="8" fill="#8A8DA8">нед. 8</text>
+        <text x="6" y="55" font-size="8" fill="#8A8DA8">нед. 1</text>
+      </svg>
+      <div class="src">Источник: события продукта — subscription_pause, возвращение в приложение · обновление — ежедневно</div>
+    </div>
+  </div>
+
+  <div class="card insight">
+    <b>Вывод:</b> вовлечение в норме (DAU/MAU 0,28, 2,4 тренировки в неделю), но «цена» — единственная причина, где отмены преобладают над паузами. Win-back конвертирует 8,5% от отправленных, возвраты после паузы растут 8 недель подряд — фича пауз работает, приоритет №2 — реферальная механика.
+  </div>
+</section>
+
+</div>
+<script>
+function sw(n,btn){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('tab'+n).classList.add('active');
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
