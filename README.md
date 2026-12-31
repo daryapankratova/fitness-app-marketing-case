@@ -9,7 +9,6 @@
 - `docs/ab_test_report.md` — отчёт по дизайну A/B-теста.
 - `data/` — синтетические датасеты (users, events, spend) и ноутбук генерации.
 - `dashboard/` — ссылка на дашборд DataLens, макет и скриншоты.
-- `code/` — Python-код генерации данных.
 
 ## Ссылки
 - **Дашборд DataLens:** https://datalens.yandex/2n1pypjqszgsk?_share_link=public 
