@@ -14,7 +14,7 @@
 - `dashboard/` — публичная ссылка на дашборд DataLens (`dashboard_link.txt`), макет и скриншоты (`Part_1–3.png`, `fitness_dashboard_wireframe.html`).
 
 ## Ссылки
-- **Дашборд DataLens:** ссылка указана в `dashboard/dashboard_link.txt`  
+- **Дашборд DataLens:** https://datalens.yandex/2n1pypjqszgsk?_share_link=public  
   (публичный доступ, открывается в инкогнито без запроса доступа)
 - **Документ со стратегией:** `docs/Fitness_App_Marketing_Case.docx`
 
